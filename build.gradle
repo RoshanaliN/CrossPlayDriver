@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+}
+
+group = 'com.crossplay.driver'
+version = '1.0.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.microsoft.playwright:playwright:1.49.0'
+    implementation 'org.seleniumhq.selenium:selenium-java:4.23.0'
+
+    // optional http server
+    implementation 'com.sun.net.httpserver:http:20070405'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'crossplay-driver'
+        }
+    }
+
+    repositories {
+        mavenLocal()
+    }
+}
+
+task copyPlaywrightBinaries(type: Exec) {
+    // optional
+}
